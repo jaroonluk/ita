@@ -1,0 +1,27 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:80"
+    volumes:
+      - .:/var/www/html
+    environment:
+      APP_URL: http://127.0.0.1:8000
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: satifactiondb
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+    volumes:
+      - satifaction-mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  satifaction-mysql:
