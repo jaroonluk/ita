@@ -24,7 +24,7 @@ use App\Http\Controllers\AdminAppController;
 */
 
 Route::get('/', function () {
-    return view('server-test');
+    return redirect()->route('login');
 });
 
 Route::get('/report', [DashboardController::class, 'index'])->name('report');
