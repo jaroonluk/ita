@@ -1,7 +1,6 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\URL;
 use App\Http\Controllers\AppController;
 use App\Http\Controllers\SurveyController;
 use App\Http\Controllers\SurveySCController;
@@ -60,7 +59,3 @@ Route::get('/surveyits/{years}/{id_apps}/{username}', [SurveyITcontroller::class
 
 // หลังใช้งานระบบ
 Route::get('/surveyitsb/{years}/{id_apps}/{username}', [SurveyITcontroller::class, 'store'])->name('serveyits.create');
-
-if (app()->environment('production')) {
-    URL::forceScheme('https');
-}
