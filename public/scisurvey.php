@@ -22,9 +22,10 @@ if (!defined('SCI_SURVEY_BASE')) {
 }
 
 if (!function_exists('survey_in')) {
-    function survey_go(string $path): void
+    function survey_go(string $path, ?string $base = null): void
     {
-        $url = SCI_SURVEY_BASE.$path;
+        $root = rtrim($base !== null && $base !== '' ? $base : SCI_SURVEY_BASE, '/');
+        $url = $root.'/'.ltrim($path, '/');
         if (!headers_sent()) {
             header('Location: '.$url);
             exit;
@@ -44,7 +45,7 @@ if (!function_exists('survey_in')) {
      * วางที่หน้าแรกหลังเข้าสู่ระบบ
      * ครั้งแรกของปียังไม่เปิดแบบประเมิน
      */
-    function survey_in($user, $appId): void
+    function survey_in($user, $appId, $base = null): void
     {
         if (session_status() !== PHP_SESSION_ACTIVE) {
             session_start();
@@ -56,14 +57,14 @@ if (!function_exists('survey_in')) {
         }
 
         $_SESSION[$key] = 1;
-        survey_go('/surveyits/'.date('Y').'/'.$appId.'/'.survey_token($user));
+        survey_go('/surveyits/'.date('Y').'/'.$appId.'/'.survey_token($user), $base);
     }
 
     /**
      * วางตอนใช้งานเสร็จ หรือก่อนออกจากระบบ
      */
-    function survey_out($user, $appId): void
+    function survey_out($user, $appId, $base = null): void
     {
-        survey_go('/surveyitsb/'.date('Y').'/'.$appId.'/'.survey_token($user));
+        survey_go('/surveyitsb/'.date('Y').'/'.$appId.'/'.survey_token($user), $base);
     }
 }
