@@ -2,23 +2,10 @@
 
 /**
  * ไฟล์กลางสำหรับทุกระบบ
- * ที่อยู่เว็บประเมินอ่านจาก APP_URL ในไฟล์ .env ของโปรเจกต์นี้
+ * เรียกจากระบบใดก็ส่งผู้ใช้มาที่เว็บประเมินนี้
  */
 if (!defined('SCI_SURVEY_BASE')) {
-    $surveyBase = 'https://ita.sc.kku.ac.th';
-    $envFile = dirname(__DIR__).'/.env';
-    if (is_readable($envFile)) {
-        $envLines = file($envFile, FILE_IGNORE_NEW_LINES) ?: [];
-        foreach ($envLines as $envLine) {
-            $envLine = trim($envLine);
-            if ($envLine === '' || $envLine[0] === '#' || !str_starts_with($envLine, 'APP_URL=')) {
-                continue;
-            }
-            $surveyBase = trim(substr($envLine, 8), " \t\"'");
-            break;
-        }
-    }
-    define('SCI_SURVEY_BASE', rtrim($surveyBase, '/'));
+    define('SCI_SURVEY_BASE', 'https://ita.sc.kku.ac.th');
 }
 
 if (!function_exists('survey_in')) {
@@ -57,7 +44,8 @@ if (!function_exists('survey_in')) {
         }
 
         $_SESSION[$key] = 1;
-        survey_go('/surveyits/'.date('Y').'/'.$appId.'/'.survey_token($user), $base);
+        $year = (new DateTime('now', new DateTimeZone('Asia/Bangkok')))->format('Y');
+        survey_go('/surveyits/'.$year.'/'.$appId.'/'.survey_token($user), $base);
     }
 
     /**
@@ -65,6 +53,7 @@ if (!function_exists('survey_in')) {
      */
     function survey_out($user, $appId, $base = null): void
     {
-        survey_go('/surveyitsb/'.date('Y').'/'.$appId.'/'.survey_token($user), $base);
+        $year = (new DateTime('now', new DateTimeZone('Asia/Bangkok')))->format('Y');
+        survey_go('/surveyitsb/'.$year.'/'.$appId.'/'.survey_token($user), $base);
     }
 }

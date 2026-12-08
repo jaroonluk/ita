@@ -8,8 +8,8 @@ class SurveyLinks
 {
     public static function for(tblapplication $application): array
     {
-        $base = rtrim((string) config('app.url'), '/');
-        $year = date('Y');
+        $base = 'https://ita.sc.kku.ac.th';
+        $year = \Illuminate\Support\Carbon::now('Asia/Bangkok')->year;
         $id = $application->id_apps;
         $demo = base64_encode('demoscita');
 

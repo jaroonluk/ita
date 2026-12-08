@@ -17,7 +17,7 @@
                 <button class="danger" type="submit">ลบ</button>
             </form>
         </div>
-        <p class="meta">นำโค้ดไปวางในระบบนั้น เปลี่ยนเฉพาะ <code>$user</code> เป็นตัวแปรชื่อผู้ใช้ ลิงก์ประเมินจะเปิดที่ {{ config('app.url') }} ตามรหัสของระบบนั้น</p>
+        <p class="meta">วางโค้ดในระบบอื่นได้เมื่อไฟล์ <code>scisurvey.php</code> อยู่ที่พาธในโค้ด เปลี่ยนเฉพาะ <code>$user</code> ผู้ใช้จะถูกส่งมาที่ https://ita.sc.kku.ac.th ตามรหัสระบบนี้ ปุ่มทดสอบประเมินใช้ผู้ใช้ demo</p>
         <div class="codes">
             <div>
                 <label>โค้ดหน้าแรกหลังเข้าสู่ระบบ ยังไม่เปิดแบบประเมินในการใช้งานครั้งแรกของปี</label>
