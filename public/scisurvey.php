@@ -2,9 +2,24 @@
 
 /**
  * ไฟล์กลางสำหรับทุกระบบ
- * แก้ที่อยู่เซิร์ฟเวอร์ประเมินได้ที่บรรทัดนี้ที่เดียว
+ * ที่อยู่เว็บประเมินอ่านจาก APP_URL ในไฟล์ .env ของโปรเจกต์นี้
  */
-const SCI_SURVEY_BASE = 'http://127.0.0.1:8000';
+if (!defined('SCI_SURVEY_BASE')) {
+    $surveyBase = 'https://ita.sc.kku.ac.th';
+    $envFile = dirname(__DIR__).'/.env';
+    if (is_readable($envFile)) {
+        $envLines = file($envFile, FILE_IGNORE_NEW_LINES) ?: [];
+        foreach ($envLines as $envLine) {
+            $envLine = trim($envLine);
+            if ($envLine === '' || $envLine[0] === '#' || !str_starts_with($envLine, 'APP_URL=')) {
+                continue;
+            }
+            $surveyBase = trim(substr($envLine, 8), " \t\"'");
+            break;
+        }
+    }
+    define('SCI_SURVEY_BASE', rtrim($surveyBase, '/'));
+}
 
 if (!function_exists('survey_in')) {
     function survey_go(string $path): void

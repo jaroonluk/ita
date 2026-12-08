@@ -16,7 +16,7 @@ class SurveyLinks
         $before = $base.'/surveyits/'.$year.'/'.$id.'/$encodedString';
         $after = $base.'/surveyitsb/'.$year.'/'.$id.'/$encodedString';
 
-        $file = 'C:/xampp/htdocs/satifaction/public/scisurvey.php';
+        $file = str_replace('\\', '/', public_path('scisurvey.php'));
         $codeBefore = <<<PHP
 require_once '{$file}';
 survey_in(\$user, {$id});
