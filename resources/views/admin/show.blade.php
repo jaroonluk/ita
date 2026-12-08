@@ -17,12 +17,12 @@
                 <button class="danger" type="submit">ลบ</button>
             </form>
         </div>
-        <p class="meta">แต่ละช่วงมี 2 แบบ เลือกใช้แบบใดแบบหนึ่ง เปลี่ยนเฉพาะ <code>$user</code> ทั้งสองแบบส่งผู้ใช้ไปที่เดียวกันบน https://ita.sc.kku.ac.th ตามรหัสระบบนี้ แบบเรียกไฟล์ใช้ได้เมื่อ <code>scisurvey.php</code> อยู่ที่พาธในโค้ด ปุ่มทดสอบประเมินใช้ผู้ใช้ demo</p>
+        <p class="meta">ใช้แบบเรียกไฟล์ได้เลย เปลี่ยนเฉพาะ <code>$user</code> แบบลิงก์ตรงใช้เมื่อไม่มีไฟล์ <code>scisurvey.php</code> ทั้งสองแบบส่งผู้ใช้ไปที่เดียวกันบน https://ita.sc.kku.ac.th ตามรหัสระบบนี้ ปุ่มทดสอบประเมินใช้ผู้ใช้ demo</p>
         <div class="codes">
             <div>
                 <label>โค้ดหน้าแรกหลังเข้าสู่ระบบ ยังไม่เปิดแบบประเมินในการใช้งานครั้งแรกของปี</label>
                 <div class="snippet">
-                    <p class="meta">แบบเรียกไฟล์</p>
+                    <p class="meta">แบบสั้น เรียกไฟล์</p>
                     <textarea class="code" readonly>{{ $link['code_before'] }}</textarea>
                     <button type="button" data-copy>คัดลอกแบบเรียกไฟล์ หลังเข้าสู่ระบบ</button>
                 </div>
@@ -35,7 +35,7 @@
             <div>
                 <label>โค้ดเมื่อใช้งานเสร็จ จึงเปิดแบบประเมิน</label>
                 <div class="snippet">
-                    <p class="meta">แบบเรียกไฟล์</p>
+                    <p class="meta">แบบสั้น เรียกไฟล์</p>
                     <textarea class="code" readonly>{{ $link['code_after'] }}</textarea>
                     <button type="button" data-copy>คัดลอกแบบเรียกไฟล์ เมื่อใช้งานเสร็จ</button>
                 </div>

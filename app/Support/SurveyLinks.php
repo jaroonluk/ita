@@ -28,22 +28,18 @@ survey_out(\$user, {$id});
 PHP;
 
         $urlBefore = <<<PHP
-if (session_status() !== PHP_SESSION_ACTIVE) {
-    session_start();
-}
+if (session_status() !== PHP_SESSION_ACTIVE) session_start();
 if (empty(\$_SESSION['survey{$id}'])) {
     \$_SESSION['survey{$id}'] = 1;
-    \$encodedString = rawurlencode(base64_encode(\$user.'scita'));
-    \$currentYear = (new DateTime('now', new DateTimeZone('Asia/Bangkok')))->format('Y');
-    header("Location: {$base}/surveyits/\$currentYear/{$id}/\$encodedString");
+    \$year = (new DateTime('now', new DateTimeZone('Asia/Bangkok')))->format('Y');
+    header("Location: {$base}/surveyits/\$year/{$id}/".rawurlencode(base64_encode(\$user.'scita')));
     exit;
 }
 PHP;
 
         $urlAfter = <<<PHP
-\$encodedString = rawurlencode(base64_encode(\$user.'scita'));
-\$currentYear = (new DateTime('now', new DateTimeZone('Asia/Bangkok')))->format('Y');
-header("Location: {$base}/surveyitsb/\$currentYear/{$id}/\$encodedString");
+\$year = (new DateTime('now', new DateTimeZone('Asia/Bangkok')))->format('Y');
+header("Location: {$base}/surveyitsb/\$year/{$id}/".rawurlencode(base64_encode(\$user.'scita')));
 exit;
 PHP;
 
