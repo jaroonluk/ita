@@ -16,14 +16,13 @@ class SurveyLinks
         $before = $base.'/surveyits/'.$year.'/'.$id.'/$encodedString';
         $after = $base.'/surveyitsb/'.$year.'/'.$id.'/$encodedString';
 
-        $file = '/var/www/html/public/scisurvey.php';
         $codeBefore = <<<PHP
-require_once '{$file}';
+require_once __DIR__.'/scisurvey.php';
 survey_in(\$user, {$id});
 PHP;
 
         $codeAfter = <<<PHP
-require_once '{$file}';
+require_once __DIR__.'/scisurvey.php';
 survey_out(\$user, {$id});
 PHP;
 
