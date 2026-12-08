@@ -17,17 +17,33 @@
                 <button class="danger" type="submit">ลบ</button>
             </form>
         </div>
-        <p class="meta">วางโค้ดในระบบอื่นได้เมื่อไฟล์ <code>scisurvey.php</code> อยู่ที่พาธในโค้ด เปลี่ยนเฉพาะ <code>$user</code> ผู้ใช้จะถูกส่งมาที่ https://ita.sc.kku.ac.th ตามรหัสระบบนี้ ปุ่มทดสอบประเมินใช้ผู้ใช้ demo</p>
+        <p class="meta">แต่ละช่วงมี 2 แบบ เลือกใช้แบบใดแบบหนึ่ง เปลี่ยนเฉพาะ <code>$user</code> ทั้งสองแบบส่งผู้ใช้ไปที่เดียวกันบน https://ita.sc.kku.ac.th ตามรหัสระบบนี้ แบบเรียกไฟล์ใช้ได้เมื่อ <code>scisurvey.php</code> อยู่ที่พาธในโค้ด ปุ่มทดสอบประเมินใช้ผู้ใช้ demo</p>
         <div class="codes">
             <div>
                 <label>โค้ดหน้าแรกหลังเข้าสู่ระบบ ยังไม่เปิดแบบประเมินในการใช้งานครั้งแรกของปี</label>
-                <textarea class="code" readonly>{{ $link['code_before'] }}</textarea>
-                <button type="button" data-copy>คัดลอกโค้ดหลังเข้าสู่ระบบ</button>
+                <div class="snippet">
+                    <p class="meta">แบบเรียกไฟล์</p>
+                    <textarea class="code" readonly>{{ $link['code_before'] }}</textarea>
+                    <button type="button" data-copy>คัดลอกแบบเรียกไฟล์ หลังเข้าสู่ระบบ</button>
+                </div>
+                <div class="snippet">
+                    <p class="meta">แบบลิงก์ตรง ขึ้นต้นด้วย https://ita.sc.kku.ac.th ไปที่เดียวกัน</p>
+                    <textarea class="code" readonly>{{ $link['url_before'] }}</textarea>
+                    <button type="button" data-copy>คัดลอกแบบลิงก์ หลังเข้าสู่ระบบ</button>
+                </div>
             </div>
             <div>
                 <label>โค้ดเมื่อใช้งานเสร็จ จึงเปิดแบบประเมิน</label>
-                <textarea class="code" readonly>{{ $link['code_after'] }}</textarea>
-                <button type="button" data-copy>คัดลอกโค้ดเมื่อใช้งานเสร็จ</button>
+                <div class="snippet">
+                    <p class="meta">แบบเรียกไฟล์</p>
+                    <textarea class="code" readonly>{{ $link['code_after'] }}</textarea>
+                    <button type="button" data-copy>คัดลอกแบบเรียกไฟล์ เมื่อใช้งานเสร็จ</button>
+                </div>
+                <div class="snippet">
+                    <p class="meta">แบบลิงก์ตรง ขึ้นต้นด้วย https://ita.sc.kku.ac.th ไปที่เดียวกัน</p>
+                    <textarea class="code" readonly>{{ $link['url_after'] }}</textarea>
+                    <button type="button" data-copy>คัดลอกแบบลิงก์ เมื่อใช้งานเสร็จ</button>
+                </div>
             </div>
         </div>
     </section>

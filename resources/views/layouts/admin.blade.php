@@ -35,6 +35,7 @@
         .apps { display: grid; gap: 12px; }
         .meta { color: var(--muted); font-size: 13px; margin: 4px 0 10px; }
         .codes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .snippet { margin-top: 10px; }
         .code { width: 100%; min-height: 150px; font-family: Consolas, monospace; font-size: 12px; }
         .actions { display: flex; gap: 8px; flex-wrap: wrap; }
         .system {
